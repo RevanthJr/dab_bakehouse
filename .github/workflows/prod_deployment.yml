@@ -28,6 +28,9 @@ jobs:
       # See https://github.com/databricks/setup-cli
       - uses: databricks/setup-cli@main
 
+      # Install uv, needed to build the Python wheel
+      - uses: astral-sh/setup-uv@v7
+
       # Deploy the bundle to the "prod" target as defined
       # in the bundle's settings file.
       - run: databricks bundle deploy
