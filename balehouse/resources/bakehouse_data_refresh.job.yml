@@ -20,14 +20,15 @@ resources:
           default: ${var.catalog}
         - name: schema
           default: ${var.schema}
-
+      
       tasks:
-        - task_key: notebook_task
+        - task_key: customer_360
           notebook_task:
             notebook_path: ../src/customer_360.ipynb
+            source: WORKSPACE
         - task_key: python_wheel_task
           depends_on:
-            - task_key: notebook_task
+            - task_key: customer_360
           python_wheel_task:
             package_name: balehouse
             entry_point: main
@@ -37,9 +38,12 @@ resources:
               - "--schema"
               - "${var.schema}"
           environment_key: default
-        - task_key: refresh_pipeline
+        - task_key: transaction
           depends_on:
-            - task_key: notebook_task
+            - task_key: customer_360
+          notebook_task:
+            notebook_path: ../src/transactions_summary.ipynb.ipynb
+            
           pipeline_task:
             pipeline_id: ${resources.pipelines.balehouse_etl.id}
 
